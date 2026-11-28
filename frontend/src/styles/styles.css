@@ -1786,6 +1786,7 @@ html[data-theme="dark"] .task-card-completed {
 
 html[data-theme="dark"] .auth-theme-toggle {
     border-color: var(--border-color);
+<<<<<<< HEAD
 }
 
 .task-completion-confirm-backdrop {
@@ -1892,4 +1893,6 @@ html[data-theme="dark"] .auth-theme-toggle {
 
 html[data-theme="dark"] .task-compeltion-confirm-backdrop {
     background: #000000AD;
+=======
+>>>>>>> 0f65ecc (feat(dark mode): implemented a dark mode button that when clicked will toggle the site to either a light or dark color palette.)
 }
