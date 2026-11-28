@@ -1787,3 +1787,109 @@ html[data-theme="dark"] .task-card-completed {
 html[data-theme="dark"] .auth-theme-toggle {
     border-color: var(--border-color);
 }
+
+.task-completion-confirm-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    display: grid;
+    place-items: center;
+    padding: 20px;
+    background: #141c1794;
+    -webkit-backdrop-filter: blur(3px);
+    backdrop-filter: blur(3px);
+}
+
+.task-completion-confirm-dialog {
+    display: grid;
+    justify-items: center;
+    gap: 12px;
+    width: min(100%, 440px);
+    padding: 28px clamp(20px, 5vw, 34px);
+    border: 1px solid var(--border-color);
+    color: var(--text-primary);
+    background: var(--surface-color);
+    box-shadow: 0 20px 60px #0000003D;
+    text-align: center;
+}
+
+.task-completion-confirm-icon {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    color: var(--success-color);
+    background: var(--primary-soft);
+    font-size: 25px;
+    font-weight: 800;
+}
+
+.task-completion-confirm-dialog h2 {
+    margin: 2px 0 0;
+    color: var(--text-primary);
+    font-family: var(--font-heading);
+    font-size: 21px;
+}
+
+.task-completion-confirm-dialog p {
+    margin: 0;
+    color: var(--text-secondary);
+    font-size: 14px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.task-completion-confirm-dialog p strong {
+    color: var(--text-primary);
+}
+
+.task-completion-confirm-actions {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    width: 100%;
+    margin-top: 8px;
+}
+
+.task-completion-confirm-cancel,
+.task-completion-confirm-submit {
+    min-width: 130px;
+    padding: 11px 16px;
+    border: 1px solid var(--border-color);
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: color .15s ease, background-color .15s ease, border-color .15s ease, box-shadow .15s ease;
+}
+
+.task-completion-confim-cancel {
+    color: var(--text-primary);
+    background: var(--surface-muted);
+}
+
+.task-completion-confirm-cancel:hover {
+    border-color: var(--primary-color);
+    background: var(--primary-soft);
+}
+
+.task-completion-confirm-submit {
+    border-color: var(--primary-color);
+    color: #fff;
+    background: var(--primary-color);
+}
+
+.task-completion-confirm-submit:hover {
+    filter: brightness(.94);
+    box-shadow: 0 5px 14px var(--task-hover);
+}
+
+.task-completion-confim-cancel:focus-visible,
+.task-completion-confirm-submit:focus-visible {
+    outline: 3px solid color-mix(in srgb, var(--primary-color) 35%, transparent);
+    outline-offset: 2px;
+}
+
+html[data-theme="dark"] .task-compeltion-confirm-backdrop {
+    background: #000000AD;
+}

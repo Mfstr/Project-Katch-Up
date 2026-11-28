@@ -142,6 +142,7 @@ export default function Dashboard({
     const [editingTaskId, setEditingTaskId] = useState(null);
     const [editForm, setEditForm] = useState(EMPTY_EDIT_FORM);
     const [editError, setEditError] = useState('');
+    const [pendingCompletionTask, setPendingCompletionTask] = useState(null);
 
     const loadTasks = useCallback(async () => {
         setLoading(true);
@@ -221,7 +222,21 @@ export default function Dashboard({
 
     const handleCompletionChange = async (task, isComplete) => {
         if (!onUpdateTask || task.id == null) return;
-        await onUpdateTask(task, { is_complete: isComplete });
+        
+        if (isComplete) {
+            setPendingCompletionTask(task);
+            return;
+        }
+        
+        await onUpdateTask(task, { is_complete: false });
+    };
+
+    const handleConfirmTaskCompletion = async () => {
+        if (!pendingCompletionTask || !onUpdateTask) return;
+
+        const taskToComplete = pendingCompletionTask;
+        setPendingCompletionTask(null);
+        await onUpdateTask(taskToComplete, { is_complete: true });
     };
 
     const handleEditOpen = (task) => {
@@ -581,6 +596,47 @@ export default function Dashboard({
                     </div>
                 </section>
             )}
+
+            {pendingCompletionTask && (
+                <div
+                    className="task-completion-confirm-backdrop"
+                    onClick={(event) => {
+                        if (event.target === event.currentTarget) {
+                            setPendingCompletionTask(null);
+                        }
+                    }}
+                >
+                    <section
+                        className="task-completion-confirm-dialog"
+                        role="dialog"
+                    >
+                        <div className="task-completion-confirm-icon">✓</div>
+                        <h2 id="task-completion-confirm-title">Complete this task?</h2>
+                        <p id="task-completion-confirm message">
+                            Are you sure you want to mark <strong>{pendingCompletionTask.title}</strong> as complete?
+                            It will be moved to your completed tasks list.
+                        </p>
+                        <div className="task-completion-confirm-actions">
+                            <button
+                                type="button"
+                                className="task-completion-confirm-cancel"
+                                onClick={() => setPendingCompletionTask(null)}
+                                autoFocus
+                            >
+                                Cancel
+                            </button>
+                            <button
+                                type="button"
+                                className="task-completion-confirm-submit"
+                                onClick={handleConfirmTaskCompletion}
+                            >
+                                Complete Task
+                            </button>
+                        </div>
+                    </section>
+                </div>
+            )}
+
         </section>
     );
 }
