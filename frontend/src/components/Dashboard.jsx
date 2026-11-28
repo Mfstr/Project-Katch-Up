@@ -10,7 +10,7 @@ function normalizeTasks(task) {
         dueDate: task?.dueDate ?? task?.due_date ?? null,
         createdAt: task?.createdAt ?? task?.created_at ?? null,
         isComplete: Boolean(task?.isComplete ?? task?.is_complete ?? false),
-        durationSeconds: task?.durationSeconds ?? task?.duration_seconds ?? 20 * 60,
+        durationSeconds: task?.durationSeconds ?? task?.duration_seconds ?? 25 * 60,
     };
 }
 
