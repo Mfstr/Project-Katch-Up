@@ -890,29 +890,6 @@ button.settings-shortcut {
     background: var(--primary-soft);
 }
 
-.settings-panel button.settings-spotify-trigger {
-    font-size: 27px;
-    transition: color 160ms ease, background-color 160ms ease, border-color 160ms ease;
-}
-
-.settings-panel button.settings-spotify-trigger:not(.is-active) {
-    border-color: var(--border-color);
-    color: var(--text-secondary);
-    background: var(--surface-muted);
-}
-
-.settings-panel button.settings-spotify-trigger:not(.is-active):hover {
-    border-color: #1db954;
-    color: #1db954;
-    background: rgba(29, 185, 84, 0.14);
-}
-
-.settings-panel button.settings-spotify-trigger.is-active {
-    border: 1px solid #1db954;
-    color: #ffffff;
-    background: #1db954;
-}
-
 .settings-panel button.settings-theme-trigger {
     border-color: var(--border-color);
     color: var(--text-primary);
