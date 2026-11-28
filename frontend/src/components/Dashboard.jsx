@@ -416,7 +416,7 @@ export default function Dashboard({
 
                 {!isLoading && !error && groupedTasks.map((group) => (
                     <section className={`task-group${group.id === 'overdue-view' ? ' is-overdue-group' : ''}`} key={group.id}>
-                        {group.title && (
+                        {group.title && (taskView !== 'completed' || group.tasks.length > 0) && (
                             <div className={`task-group-header${group.id === 'overdue-view' ? ' is-overdue' : ''}`}>
                                 <div>
                                     <h2>{group.title}</h2>
