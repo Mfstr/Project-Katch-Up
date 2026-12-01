@@ -723,38 +723,45 @@ export default function SmartFocusUI() {
                     onOpenCalendarManager={() => setCalendarManagerOpen(true)}
                 />
 
-                <SettingsPanel 
-                    background={background}
-                    onBackgroundChange={handleBackgroundChange}
-                    isYoutubePlayerEnabled={isYoutubePlayerEnabled}
-                    onYoutubePlayerToggle={handleYoutubePlayerToggle}
-                    isTaskManagerOpen={isTaskManagerOpen}
-                    taskForm={taskForm}
-                    isCreatingTask={isCreatingTask}
-                    taskError={taskError}
-                    taskNotice={taskNotice}
-                    taskNoticeFading={isTaskNoticeFading}
-                    onTaskManagerToggle={handleTaskManagerToggle}
-                    onTaskManagerClose={handleTaskManagerClose}
-                    onTaskFormChange={handleTaskFormChange}
-                    onCreateTask={handleCreateTask}
-                    isCalendarManagerOpen={isCalendarManagerOpen}
-                    onCalendarManagerToggle={handleCalendarManagerToggle}
-                    onCalendarManagerClose={handleCalendarManagerClose}
-                    calendars={calendars}
-                    isLoadingCalendars={isLoadingCalendars}
-                    calendarForm={calendarForm}
-                    onCalendarFormChange={handleCalendarFormChange}
-                    onAddCalendar={handleAddCalendar}
-                    isAddingCalendar={isAddingCalendar}
-                    onDeleteCalendar={handleDeleteCalendar}
-                    deletingCalendarId={deletingCalendarId}
-                    onSyncCalendar={handleSyncCalendar}
-                    syncingCalendarId={syncingCalendarId}
-                    calendarError={calendarError}
-                    calendarNotice={calendarNotice}
-                    calendarNoticeFading={isCalendarNoticeFading}
-                />
+                <div className="smart-focus-logo-and-settings">
+                    <img
+                        className="project-katchup-logo"
+                        src={`${import.meta.env.BASE_URL}images/KalamFontFront_ProjectKatchUp.png`}
+                        alt="Project Katch-Up"
+                    />
+                    <SettingsPanel 
+                        background={background}
+                        onBackgroundChange={handleBackgroundChange}
+                        isYoutubePlayerEnabled={isYoutubePlayerEnabled}
+                        onYoutubePlayerToggle={handleYoutubePlayerToggle}
+                        isTaskManagerOpen={isTaskManagerOpen}
+                        taskForm={taskForm}
+                        isCreatingTask={isCreatingTask}
+                        taskError={taskError}
+                        taskNotice={taskNotice}
+                        taskNoticeFading={isTaskNoticeFading}
+                        onTaskManagerToggle={handleTaskManagerToggle}
+                        onTaskManagerClose={handleTaskManagerClose}
+                        onTaskFormChange={handleTaskFormChange}
+                        onCreateTask={handleCreateTask}
+                        isCalendarManagerOpen={isCalendarManagerOpen}
+                        onCalendarManagerToggle={handleCalendarManagerToggle}
+                        onCalendarManagerClose={handleCalendarManagerClose}
+                        calendars={calendars}
+                        isLoadingCalendars={isLoadingCalendars}
+                        calendarForm={calendarForm}
+                        onCalendarFormChange={handleCalendarFormChange}
+                        onAddCalendar={handleAddCalendar}
+                        isAddingCalendar={isAddingCalendar}
+                        onDeleteCalendar={handleDeleteCalendar}
+                        deletingCalendarId={deletingCalendarId}
+                        onSyncCalendar={handleSyncCalendar}
+                        syncingCalendarId={syncingCalendarId}
+                        calendarError={calendarError}
+                        calendarNotice={calendarNotice}
+                        calendarNoticeFading={isCalendarNoticeFading}
+                    />
+                </div>
             
                 <div className="smart-focus-session-button">
                     <StartSessionButton

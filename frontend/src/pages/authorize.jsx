@@ -7,8 +7,6 @@ export default function Authorize() {
     const location = useLocation();
     const navigate = useNavigate();
     const isRegister = location.pathname === '/register';
-    
-    const sessionExpired = new URLSearchParams(location.search).get('expired') === '1';
     const { theme, toggleTheme } = useTheme();
 
     const [error, setError] = useState('');
