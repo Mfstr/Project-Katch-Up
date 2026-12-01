@@ -23,7 +23,7 @@ import PomodoroTimer from './PomodoroTimer.jsx';
 import SettingsPanel from './SettingsPanel.jsx';
 import InsightAlert from './InsightAlert.jsx';
 
-const DEFAULT_FOCUS_SECONDS = 20 * 60;
+const DEFAULT_FOCUS_SECONDS = 25 * 60;
 const SHORT_BREAK_SECONDS = 5 * 60;
 const EMPTY_TASK_FORM = { title: '', description: '', dueDate: '' };
 const EMPTY_CALENDAR_FORM = { name: '', url: '', description: '' };

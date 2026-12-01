@@ -15,7 +15,7 @@ function getPhaseLabel(phase) {
 export default function PomodoroTimer({
     task,
     phase = 'FOCUS',
-    remainingSeconds = 20 * 60,
+    remainingSeconds = 25 * 60,
     isActive = false,
     isLoading = false,
     canResume = false,
