@@ -1,24 +1,17 @@
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useState } from 'react';
-<<<<<<< HEAD
 import { API_BASE_URL, storeSession } from '../services/apiClient.js';
-=======
 import { useTheme } from '../context/ThemeContext.jsx';
->>>>>>> 0f65ecc (feat(dark mode): implemented a dark mode button that when clicked will toggle the site to either a light or dark color palette.)
 
 export default function Authorize() {
     const location = useLocation();
     const navigate = useNavigate();
     const isRegister = location.pathname === '/register';
-<<<<<<< HEAD
     
     const sessionExpired = new URLSearchParams(location.search).get('expired') === '1';
-    const [error, setError] = useState(sessionExpired ? 'Your session has expired. Please log in again.' : '');
-=======
     const { theme, toggleTheme } = useTheme();
 
     const [error, setError] = useState('');
->>>>>>> 0f65ecc (feat(dark mode): implemented a dark mode button that when clicked will toggle the site to either a light or dark color palette.)
     const [isLoading, setIsLoading] = useState(false);
 
     const handleSubmit = async (e) => {
