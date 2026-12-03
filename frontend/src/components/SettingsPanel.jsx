@@ -17,6 +17,8 @@ export default function SettingsPanel({
     onBackgroundChange,
     isYoutubePlayerEnabled = true,
     onYoutubePlayerToggle = () => {},
+    isSpotifyPlayerEnabled = false,
+    onSpotifyPlayerToggle = () => {},
     isTaskManagerOpen = false,
     taskForm = EMPTY_TASK_FORM,
     isCreatingTask = false,
@@ -69,6 +71,15 @@ export default function SettingsPanel({
                 title={isYoutubePlayerEnabled ? 'Turn off YouTube music player' : 'Turn on YouTube music player'}
             >
                 <span>Y</span>
+            </button>
+
+            <button
+                type="button"
+                className={`settings-shortcut settings-spotify-trigger${isSpotifyPlayerEnabled ? ' is-active' : ''}`}
+                onClick={onSpotifyPlayerToggle}
+                title={isSpotifyPlayerEnabled ? 'Turn off Spotify music player' : 'Turn on Spotify music player'}
+            >
+                <span>S</span>
             </button>
 
             <button
