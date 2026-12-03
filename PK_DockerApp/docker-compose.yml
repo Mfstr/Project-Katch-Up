@@ -1,0 +1,271 @@
+name: project-katch-up
+
+services:
+  # ---------------------------------------------------------------------------
+  # 0. One-shot JWT Key Generator (derives keys from JWT_SECRET if omitted)
+  # ---------------------------------------------------------------------------
+  keys-init:
+    image: node:22-alpine
+    container_name: pk-keys-init
+    restart: "no"
+    environment:
+      JWT_SECRET: ${JWT_SECRET:-local-dev-jwt-secret-with-at-least-32-characters}
+      SUPABASE_ANON_KEY: ${SUPABASE_ANON_KEY:-}
+      SUPABASE_SERVICE_ROLE_KEY: ${SUPABASE_SERVICE_ROLE_KEY:-}
+    volumes:
+      - ./scripts/init-keys.mjs:/init-keys.mjs:ro
+      - pk_secrets:/secrets
+    command: ["node", "/init-keys.mjs"]
+    networks:
+      - pk-network
+
+  # ---------------------------------------------------------------------------
+  # 1. PostgreSQL (Supabase-flavored Postgres with auth/extensions/RLS roles)
+  # ---------------------------------------------------------------------------
+  db:
+    image: supabase/postgres:15.8.1.060
+    container_name: pk-postgres
+    restart: unless-stopped
+    ports:
+      - "${POSTGRES_PORT:-55322}:5432"
+    environment:
+      POSTGRES_HOST: /var/run/postgresql
+      POSTGRES_PORT: 5432
+      POSTGRES_DB: postgres
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-local-dev-postgres-password-change-me}
+      JWT_SECRET: ${JWT_SECRET:-local-dev-jwt-secret-with-at-least-32-characters}
+      JWT_EXP: 3600
+    volumes:
+      - pk_postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -h 127.0.0.1"]
+      interval: 5s
+      timeout: 5s
+      retries: 15
+      start_period: 10s
+    networks:
+      - pk-network
+
+  # ---------------------------------------------------------------------------
+  # 2. Synchronize Supabase Internal Role Passwords Before Auth/PostgREST
+  # ---------------------------------------------------------------------------
+  db-roles:
+    image: postgres:15-alpine
+    container_name: pk-db-roles
+    restart: "no"
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      PGHOST: db
+      PGPORT: 5432
+      PGUSER: supabase_admin
+      PGDATABASE: postgres
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-local-dev-postgres-password-change-me}
+    volumes:
+      - ./db/roles.sh:/roles.sh:ro
+    entrypoint: ["sh", "/roles.sh"]
+    networks:
+      - pk-network
+
+  # ---------------------------------------------------------------------------
+  # 3. Supabase GoTrue Auth Service
+  # ---------------------------------------------------------------------------
+  auth:
+    image: supabase/gotrue:v2.170.0
+    container_name: pk-auth
+    restart: unless-stopped
+    depends_on:
+      db-roles:
+        condition: service_completed_successfully
+    environment:
+      GOTRUE_API_HOST: 0.0.0.0
+      GOTRUE_API_PORT: 9999
+      API_EXTERNAL_URL: ${API_EXTERNAL_URL:-http://localhost:55321}
+      GOTRUE_DB_DRIVER: postgres
+      GOTRUE_DB_DATABASE_URL: postgres://supabase_auth_admin:${POSTGRES_PASSWORD:-local-dev-postgres-password-change-me}@db:5432/postgres
+      GOTRUE_SITE_URL: ${SITE_URL:-http://localhost:5173}
+      GOTRUE_URI_ALLOW_LIST: "*"
+      GOTRUE_DISABLE_SIGNUP: "false"
+      GOTRUE_JWT_ADMIN_ROLES: service_role
+      GOTRUE_JWT_AUD: authenticated
+      GOTRUE_JWT_DEFAULT_GROUP_NAME: authenticated
+      GOTRUE_JWT_EXP: 3600
+      GOTRUE_JWT_SECRET: ${JWT_SECRET:-local-dev-jwt-secret-with-at-least-32-characters}
+      GOTRUE_EXTERNAL_EMAIL_ENABLED: "true"
+      GOTRUE_MAILER_AUTOCONFIRM: "true"
+      GOTRUE_SMTP_ADMIN_EMAIL: admin@example.com
+      GOTRUE_SMTP_HOST: localhost
+      GOTRUE_SMTP_PORT: 2500
+      GOTRUE_SMTP_SENDER_NAME: Project Katch-Up
+    healthcheck:
+      test: ["CMD", "wget", "--no-verbose", "--tries=1", "--spider", "http://127.0.0.1:9999/health"]
+      interval: 5s
+      timeout: 5s
+      retries: 15
+      start_period: 10s
+    networks:
+      - pk-network
+
+  # ---------------------------------------------------------------------------
+  # 4. One-shot Database Migration & Seed Initializer
+  # ---------------------------------------------------------------------------
+  db-init:
+    image: postgres:15-alpine
+    container_name: pk-db-init
+    restart: "no"
+    depends_on:
+      db:
+        condition: service_healthy
+      auth:
+        condition: service_healthy
+    environment:
+      PGHOST: db
+      PGPORT: 5432
+      PGUSER: supabase_admin
+      PGDATABASE: postgres
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-local-dev-postgres-password-change-me}
+      SEED_DATABASE: ${SEED_DATABASE:-true}
+    volumes:
+      - ./db/init.sh:/init.sh:ro
+      - ../supabase/migrations:/migrations:ro
+      - ../supabase/seed.sql:/seed.sql:ro
+    entrypoint: ["sh", "/init.sh"]
+    networks:
+      - pk-network
+
+  # ---------------------------------------------------------------------------
+  # 5. PostgREST API Server
+  # ---------------------------------------------------------------------------
+  rest:
+    image: postgrest/postgrest:v12.2.3
+    container_name: pk-rest
+    restart: unless-stopped
+    depends_on:
+      db-init:
+        condition: service_completed_successfully
+    environment:
+      PGRST_DB_URI: postgres://authenticator:${POSTGRES_PASSWORD:-local-dev-postgres-password-change-me}@db:5432/postgres
+      PGRST_DB_SCHEMAS: public,storage,graphql_public
+      PGRST_DB_ANON_ROLE: anon
+      PGRST_JWT_SECRET: ${JWT_SECRET:-local-dev-jwt-secret-with-at-least-32-characters}
+      PGRST_DB_USE_LEGACY_GUCS: "false"
+      PGRST_APP_SETTINGS_JWT_SECRET: ${JWT_SECRET:-local-dev-jwt-secret-with-at-least-32-characters}
+      PGRST_APP_SETTINGS_JWT_EXP: 3600
+    networks:
+      - pk-network
+
+  # ---------------------------------------------------------------------------
+  # 6. Kong API Gateway (Routes /auth/v1 and /rest/v1 for Supabase JS SDK)
+  # ---------------------------------------------------------------------------
+  kong:
+    image: kong:2.8.1
+    container_name: pk-kong
+    restart: unless-stopped
+    depends_on:
+      keys-init:
+        condition: service_completed_successfully
+      auth:
+        condition: service_healthy
+      rest:
+        condition: service_started
+    ports:
+      - "${SUPABASE_PORT:-55321}:8000"
+    environment:
+      KONG_DATABASE: "off"
+      KONG_DECLARATIVE_CONFIG: /tmp/kong.yml
+      KONG_DNS_ORDER: LAST,A,CNAME
+      KONG_PLUGINS: request-transformer,cors,key-auth,acl
+      KONG_NGINX_PROXY_PROXY_BUFFER_SIZE: 160k
+      KONG_NGINX_PROXY_PROXY_BUFFERS: 64 160k
+    volumes:
+      - ./kong/kong.yml.template:/home/kong/kong.yml.template:ro
+      - pk_secrets:/secrets:ro
+    entrypoint:
+      - /bin/sh
+      - -c
+      - |
+        set -a
+        . /secrets/keys.env
+        set +a
+        sed -e "s|\$${SUPABASE_ANON_KEY}|$${SUPABASE_ANON_KEY}|g" \
+            -e "s|\$${SUPABASE_SERVICE_ROLE_KEY}|$${SUPABASE_SERVICE_ROLE_KEY}|g" \
+            /home/kong/kong.yml.template > /tmp/kong.yml
+        exec /docker-entrypoint.sh kong docker-start
+    healthcheck:
+      test: ["CMD", "kong", "health"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+    networks:
+      - pk-network
+
+  # ---------------------------------------------------------------------------
+  # 7. Project Katch-Up Express API Backend
+  # ---------------------------------------------------------------------------
+  backend:
+    build:
+      context: ..
+      dockerfile: PK_DockerApp/Dockerfile.backend
+    container_name: pk-backend
+    restart: unless-stopped
+    depends_on:
+      keys-init:
+        condition: service_completed_successfully
+      db-init:
+        condition: service_completed_successfully
+      kong:
+        condition: service_healthy
+    ports:
+      - "${BACKEND_PORT:-5050}:5050"
+    environment:
+      NODE_ENV: production
+      PORT: 5050
+      SUPABASE_URL: ${SUPABASE_URL:-http://kong:8000}
+      ENABLE_CALENDAR: ${ENABLE_CALENDAR:-true}
+      LOG_LEVEL: ${LOG_LEVEL:-info}
+    volumes:
+      - pk_secrets:/secrets:ro
+    command:
+      - /bin/sh
+      - -c
+      - |
+        if [ -f /secrets/keys.env ]; then
+          set -a
+          . /secrets/keys.env
+          set +a
+        fi
+        exec node dist/index.js
+    networks:
+      - pk-network
+
+  # ---------------------------------------------------------------------------
+  # 8. Project Katch-Up React + Vite Frontend (Nginx)
+  # ---------------------------------------------------------------------------
+  frontend:
+    build:
+      context: ..
+      dockerfile: PK_DockerApp/Dockerfile.frontend
+      args:
+        VITE_API_URL: ${VITE_API_URL:-http://localhost:5050}
+    container_name: pk-frontend
+    restart: unless-stopped
+    depends_on:
+      backend:
+        condition: service_healthy
+    ports:
+      - "${FRONTEND_PORT:-5173}:80"
+    networks:
+      - pk-network
+
+volumes:
+  pk_postgres_data:
+    name: pk_postgres_data
+  pk_secrets:
+    name: pk_secrets
+
+networks:
+  pk-network:
+    name: pk-network
+    driver: bridge
