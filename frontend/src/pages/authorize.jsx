@@ -8,7 +8,7 @@ export default function Authorize() {
     const navigate = useNavigate();
     const isRegister = location.pathname === '/register';
     const { theme, toggleTheme } = useTheme();
-
+    
     const [error, setError] = useState('');
     const [isLoading, setIsLoading] = useState(false);
 

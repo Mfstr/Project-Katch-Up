@@ -890,29 +890,6 @@ button.settings-shortcut {
     background: var(--primary-soft);
 }
 
-.settings-panel button.settings-spotify-trigger {
-    font-size: 27px;
-    transition: color 160ms ease, background-color 160ms ease, border-color 160ms ease;
-}
-
-.settings-panel button.settings-spotify-trigger:not(.is-active) {
-    border-color: var(--border-color);
-    color: var(--text-secondary);
-    background: var(--surface-muted);
-}
-
-.settings-panel button.settings-spotify-trigger:not(.is-active):hover {
-    border-color: #1db954;
-    color: #1db954;
-    background: rgba(29, 185, 84, 0.14);
-}
-
-.settings-panel button.settings-spotify-trigger.is-active {
-    border: 1px solid #1db954;
-    color: #ffffff;
-    background: #1db954;
-}
-
 .settings-panel button.settings-theme-trigger {
     border-color: var(--border-color);
     color: var(--text-primary);
@@ -1987,4 +1964,530 @@ html[data-theme="dark"] .auth-theme-toggle {
 
 html[data-theme="dark"] .task-compeltion-confirm-backdrop {
     background: #000000AD;
+}
+
+/* Desktop */
+@media (min-width: 901px) {
+    .home-page,
+    .home-page > main,
+    .home-smart-focus {
+        width: 100%;
+        height: 100%;
+        min-height: 0;
+        overflow: hidden;
+    }
+
+    .smart-focus-ui {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, .95fr) 108px;
+        grid-template-rows: minmax(0, 1fr) auto;
+        grid-template-areas:
+            'timer tasks settings'
+            'session session settings';
+        gap: clamp(12px, 1.5vw, 22px);
+        width: 100%;
+        height: 100vh;
+        height: 100dvh;
+        min-height: 0;
+        padding: clamp(16px, 2.3vw, 28px);
+        overflow: hidden;
+    }
+
+    .pomodoro-timer {
+        grid-area: timer;
+        min-height: 0;
+    }
+
+    .dashboard {
+        grid-area: tasks;
+        min-height: 0;
+        overflow-y: auto;
+    }
+
+    .smart-focus-logo-and-settings {
+        grid-area: settings;
+        flex-direction: column;
+        align-items: center;
+        align-self: start;
+        justify-content: flex-start;
+        width: 100%;
+    }
+
+    .project-katchup-logo {
+        width: min(100%, 96px);
+    }
+
+    .settings-panel {
+        position: relative;
+        flex-direction: column;
+        align-items: center;
+        width: min(100%, 82px);
+        max-width: none;
+    }
+
+    .smart-focus-session-button {
+        grid-area: session;
+    }
+}
+
+/* Tablet and Half of Desktop */
+@media (min-width: 701px) and (max-width: 900px) {
+    .home-page,
+    .home-page > main,
+    .home-smart-focus {
+        height: auto;
+        min-height: 100dvh;
+        overflow: visible;
+    }
+
+    .smart-focus-ui {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        grid-template-rows: auto minmax(480px, auto) auto;
+        grid-template-areas:
+            "settings settings"
+            "timer tasks"
+            "session session";
+        gap: 14px;
+        height: auto;
+        min-height: 100dvh;
+        padding: 18px;
+        overflow: visible;
+        background-attachment: scroll;
+    }
+
+    .smart-focus-logo-and-settings {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+        align-self: stretch;
+        gap: 12px;
+        min-width: 0;
+    }
+
+    .project-katchup-logo {
+        width: min(100%, 72px);
+    }
+
+    .settings-panel {
+        position: static;
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+        gap: 6px;
+        width: auto;
+        max-width: calc(100% - 84px);
+        padding: 6px;
+    }
+
+    .settings-shortcut {
+        flex: 0 0 44px;
+        width: 44px;
+        height: 44px;
+        font-size: 24px;
+    }
+
+    .task-manager-panel,
+    .background-selector {
+        top: calc(100% + 8px);
+        right: 0;
+        left: auto;
+        width: min(400px, calc(100vw - 36px));
+        max-width: calc(100vw - 36px);
+        max-height: min(68dvh, 620px);
+    }
+
+    .dashboard,
+    .pomodoro-timer {
+        min-height: 480px;
+    }
+
+    .timer-display {
+        width: min(270px, 34vw, 100%);
+    }
+}
+
+/* Smart Phone */
+@media (max-width: 700px) {
+    .home-page,
+    .home-page > main,
+    .home-smart-focus {
+        height: auto;
+        min-height: 100dvh;
+        overflow: visible;
+    }
+
+    .smart-focus-ui {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: auto;
+        grid-template-areas:
+            "settings"
+            "timer"
+            "tasks"
+            "session";
+        gap: 12px;
+        width: 100%;
+        height: auto;
+        min-height: 100dvh;
+        padding:
+            max(12px, env(safe-area-inset-top))
+            max(12px, env(safe-area-inset-right))
+            max(18px env(safe-area-inset-bottom))
+            max(12px, env(safe-area-inset-left));
+        overflow: visible;
+        background-attachment: scroll;
+    }
+
+    .smart-focus-logo-and-settings {
+        position: relative;
+        grid-area: settings;
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr);
+        grid-template-areas: "logo controls";
+        align-items: center;
+        justify-content: space-between;
+        align-self: stretch;
+        gap: 8px;
+        width: 100%;
+        min-width: 0;
+        z-index: 40;
+    }
+
+    .project-katchup-logo {
+        grid-area: logo;
+        width: clamp(42px, 14vw, 54px);
+        max-width: 100%;
+        height: auto;
+        margin: 0;
+    }
+
+    .settings-panel {
+        position: static;
+        grid-area: controls;
+        display: grid;
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+        align-items: center;
+        justify-content: stretch;
+        gap: clamp(3px, 1.2vw, 6px);
+        width: min(100%, 258px);
+        max-width: 100%;
+        min-width: 0;
+        justify-self: end;
+        padding: 5px;
+        overflow: visible;
+    }
+
+    .settings-shortcut {
+        flex: none;
+        width: 100%;
+        min-width: 0;
+        height: clamp(34px, 11vw, 40px);
+        font-size: 22px;
+    }
+
+    .settings-panel button.settings-youtube-trigger,
+    .settings-panel button.settings-spotify-trigger,
+    .settings-panel button.settings-theme-trigger {
+        font-size: 21px;
+    }
+
+    .task-manager-panel,
+    .background-selector {
+        position: absolute;
+        top: calc(100% + 8px);
+        right: 0;
+        left: 0;
+        width: 100%;
+        max-width: 100%;
+        max-height: min(70dvh, 620px);
+        margin: 0;
+        padding: 16px;
+        overflow-x: hidden;
+        overflow-y: auto;
+    }
+
+    .dashboard {
+        grid-area: tasks;
+        min-height: 0;
+        max-height: none;
+        padding: 16px;
+        overflow: visible;
+    }
+
+    .dashboard-header {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+        margin-bottom: 16px;
+    }
+
+    .dashboard-header h1 {
+        font-size: 25px;
+    }
+
+    .dashboard-header-actions {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        width: 100%;
+        gap: 8px;
+    }
+
+    .refresh-tasks,
+    .logout-button {
+        min-width: 0;
+        min-height: 42px;
+        padding: 9px 10px;
+        font-size: 12px;
+    }
+
+    .calendar-dashboard-bar {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+        padding: 12px;
+    }
+
+    .calendar-dashboard-info {
+        min-width: 0;
+        overflow: visible;
+        white-space: normal;
+        overflow-wrap: anywhere;
+    }
+
+    .calendar-dashboard-label {
+        min-width: 0;
+        line-height: 1.45;
+        overflow-wrap: anywhere;
+    }
+
+    .calendar-dashboard-btn {
+        width: 100%;
+        min-height: 40px;        
+    }
+
+    .task-view-tabs {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 5px;
+        padding-bottom: 8px;
+    }
+
+    .task-view-tab {
+        justify-content: center;
+        min-width: 0;
+        padding: 9px 5px;
+        font-size: 11px;
+    }
+
+    .task-filer-toolbar {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 9px;
+    }
+
+    .task-list-item {
+        grid-template-columns: 24px minmax(0, 1fr);
+        gap: 7px;
+    }
+
+    .task-card {
+        padding: 14px;
+    }
+
+    .task-card-title {
+        font-size: 14px;
+        overflow-wrap: anywhere;
+    }
+
+    .task-card-description {
+        font-size: 12px;
+        overflow-wrap: anywhere;
+    }
+
+    .task-actions {
+        grid-column: 2;
+        flex-direction: row;
+        justify-content: flex-end;
+        gap: 7px;
+    }
+
+    .task-edit-button,
+    .task-delete-button {
+        flex: 1 1 0;
+        min-width: 0;
+        min-height: 40px;
+        padding: 8px 9px;
+    }
+
+    .task-edit-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .task-edit-actions {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .dashboard-youtube-music {
+        margin-top: 18px;
+        padding-top: 14px;
+    }
+
+    .dashboard-spotify-music {
+        width: 100%;
+        min-width: 0;
+        margin-top: clamp(16px, 3.5vw, 22px);
+        padding-top: clamp(13px, 3vw, 17px);
+    }
+
+    .youtube-player-frame {
+        min-width: 0;
+        min-height: 0;
+    }
+
+    .spotify-player-frame {
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        min-height: 176px;
+        border-radius: 10px;
+    }
+
+    .focus-statistics-panel {
+        margin-top: 18px;
+        padding: 14px 10px 10px;
+    }
+
+    .focus-statisics-header {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .focus-statisics-header-metrics {
+        flex-wrap: wrap;
+        justify-content: flex-start;
+        width: 100%;
+    }
+
+    .focus-statistics-chart {
+        height: 190px;
+    }
+
+    .pomodoro-timer {
+        grid-area: timer;
+        min-height: 0;
+        padding: 18px 14px;
+    }
+
+    .timer-header h2 {
+        margin-bottom: 12px;
+        font-size: 14px;
+    }
+
+    .timer-display {
+        width: min(72vw, 260px, 100%);
+        margin-bottom: 16px;
+        border-width: 8px;
+        font-size: clamp(48px, 14vw, 66px);
+    }
+
+    .timer-task {
+        margin-bottom: 16px;
+        font-size: 13px;
+    }
+
+    .timer-controls {
+        gap: 8px;
+    }
+
+    .timer-controls button {
+        flex: 1 1 76px;
+        min-width: 0;
+        min-height: 44px;
+        padding: 10px 12px;
+        font-size: 13px;
+    }
+
+    .smart-focus-session-button {
+        grid-area: session;
+        min-height: 48px;
+    }
+
+    .start-session {
+        min-height: 48px;
+        padding: 12px 14px;
+        font-size: 14px;
+    }
+
+    .empty-state {
+        padding: 20px 10px;
+        text-align: center;
+        font-size: 13px;
+    }
+
+    .calendar-card-item {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+    }
+
+    .calendar-card-details {
+        min-width: 0;
+        width: 100%;
+    }
+
+    .calendar-card-url {
+        max-width: 100%;
+    }
+    
+    .calendar-card-actions {
+        width: 100%;
+    }
+
+    .calendar-card-actions button {
+        flex: 1 1 0;
+        min-height: 38px;
+    }
+
+    .auth-page {
+        width: min(400px, calc(100% - 24px));
+        margin: max(16px, env(safe-area-inset-top)) auto 20px;
+        padding: 58px 20px 24px;
+    }
+
+    .auth-pat h1 {
+        font-size: 28px;
+    }
+
+    .task-completion-confirm-backdrop {
+        padding: 12px;
+    }
+
+    .task-completion-confirm-dialog {
+        gap: 10px;
+        padding: 22px 16px;
+    }
+
+    .task-completion-confirm-dialog h2 {
+        font-size: 19px;
+    }
+
+    .task-completion-confim-actions {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+    }
+
+    .task-completion-confirm-cancel,
+    .task-completion-confirm-submit {
+        min-width: 0;
+        min-height: 42px;
+        padding: 9px 8px;
+    }
+
+    .smart-focus-message,
+    .smart-focus-error {
+        top: max(10px, env(safe-area-inset-top));
+        width: calc(100vw - 24px);
+        padding: 10px 12px;
+        font-size: 12px;
+    }
 }
