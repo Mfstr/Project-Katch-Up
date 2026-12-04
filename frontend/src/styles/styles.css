@@ -247,6 +247,52 @@ button, a, .task-card, .refresh-tasks, .timer-controls button, .start-session, .
     border: 0;
 }
 
+.dashboard-spotify-music {
+    margin-top: clamp(22px, 2.4vh, 30px);
+    padding-top: 18px;
+    border-top: 1px solid var(--border-color);
+}
+
+.dashboard-spotify-music-header {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin-bottom: 12px;
+}
+
+.dashboard-spotify-music-header h2 {
+    margin: 0;
+    color: var(--text-primary);
+    font: 600 clamp(17px, 1.35vw, 20px)/1.25 var(--font-heading);
+}
+
+.dashboard-spotify-music-header p {
+    margin: 0;
+    color: var(--text-secondary);
+    font-size: 12px;
+    line-height: 1.45;
+}
+
+.spotify-player-frame {
+    position: relative;
+    width: 100%;
+    min-width: 200px;
+    min-height: 152px;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid var(--glass-border);
+    background: #111;
+    box-shadow: var(--glass-shadow);
+}
+
+.spotify-player-frame iframe {
+    display: block;
+    width: 100%;
+    height: 152px;
+    border: 0;
+    border-radius: 12px;
+}
+
 .task-view-tabs {
     display: flex;
     align-items: center;
@@ -842,6 +888,29 @@ button.settings-shortcut {
     border-color: var(--primary-color);
     color: var(--primary-color);
     background: var(--primary-soft);
+}
+
+.settings-panel button.settings-spotify-trigger {
+    font-size: 27px;
+    transition: color 160ms ease, background-color 160ms ease, border-color 160ms ease;
+}
+
+.settings-panel button.settings-spotify-trigger:not(.is-active) {
+    border-color: var(--border-color);
+    color: var(--text-secondary);
+    background: var(--surface-muted);
+}
+
+.settings-panel button.settings-spotify-trigger:not(.is-active):hover {
+    border-color: #1db954;
+    color: #1db954;
+    background: rgba(29, 185, 84, 0.14);
+}
+
+.settings-panel button.settings-spotify-trigger.is-active {
+    border: 1px solid #1db954;
+    color: #ffffff;
+    background: #1db954;
 }
 
 .settings-panel button.settings-theme-trigger {

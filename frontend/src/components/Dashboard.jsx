@@ -129,6 +129,7 @@ export default function Dashboard({
     taskActionNotice = '',
     taskActionNoticeFading = false,
     isYoutubePlayerEnabled = true,
+    isSpotifyPlayerEnabled = false,
     onLogout,
     calendars = [],
     onOpenCalendarManager = () => {},
@@ -592,6 +593,28 @@ export default function Dashboard({
                             referrerPolicy='strict-origin-when-cross-origin'
                             allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                             allowFullScreen
+                        />
+                    </div>
+                </section>
+            )}
+
+            {isSpotifyPlayerEnabled && (
+                <section className="dashboard-spotify-music">
+                    <div className="dashboard-spotify-music-header">
+                        <h2 id="dashboard-spotify-music-heading">Spotify Study Playlist</h2>
+                        <p>Play background music while you work on your tasks.</p>
+                    </div>
+
+                    <div className="spotify-player-frame">
+                        <iframe
+                            data-testid="embed-iframe"
+                            src="https://open.spotify.com/embed/playlist/37i9dQZF1DX8wtrGDH81Oa?utm_source=generator&si=78d126ab98d04771"
+                            width="100%"
+                            height="152"
+                            allowFullScreen
+                            allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+                            loading="lazy"
+                            title="Spotify Study Playlist"
                         />
                     </div>
                 </section>
