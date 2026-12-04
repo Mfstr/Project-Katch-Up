@@ -20,6 +20,10 @@ COPY backend/package.json backend/package-lock.json ./
 RUN npm ci --omit=dev && npm cache clean --force
 
 COPY --from=builder /app/dist ./dist
+COPY PK_DockerApp/README.md ./README.md
+
+LABEL org.opencontainers.image.title="project-katch-up-backend" \
+      org.opencontainers.image.description="Project Katch-Up Express API server (see /app/README.md or PK_DockerApp/README.md for setup & usage)"
 
 USER node
 EXPOSE 5050
