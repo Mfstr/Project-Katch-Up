@@ -126,6 +126,14 @@ export default function SmartFocusUI() {
         }
     });
 
+    const [isSpotifyPlayerEnabled, setSpotifyPlayerEnabled] = useState(() => {
+     try {
+         return window.localStorage.getItem('project-katchup-spotify-player-enabled') === 'true';
+     } catch {
+         return false;
+     }
+ });
+
     const updateSessionStarted = useCallback((started) => {
         setHasStartedSession(started);
         try {
@@ -371,6 +379,69 @@ export default function SmartFocusUI() {
             );
         } catch {
             // Youtube player toggle will still work if the current page's storage is unavailable.
+        }
+    };
+
+    const handleSpotifyPlayerToggle = () => {
+         const nextEnabled = !isSpotifyPlayerEnabled;
+         setSpotifyPlayerEnabled(nextEnabled);
+         try {
+             window.localStorage.setItem(
+                 'project-katchup-spotify-player-enabled',
+                 String(nextEnabled),
+          );
+      } catch {
+             // Spotify player toggle will still work if browser storage is unavailable.
+         }
+    };
+
+    const handleExclusiveYoutubePlayerToggle = () => {
+        const nextEnabled = !isYoutubePlayerEnabled;
+        setYoutubePlayerEnabled(nextEnabled);
+        try {
+            window.localStorage.setItem(
+                'project-katchup-youtube-player-enabled',
+                String(nextEnabled),
+            );
+        } catch {
+            // Youtube player toggle will still work if browser storage is unavailable.
+        }
+
+        if (nextEnabled && isSpotifyPlayerEnabled) {
+            setSpotifyPlayerEnabled(false);
+            try {
+                window.localStorage.setItem(
+                    'project-katchup-spotify-player-enabled',
+                    'false',
+                );
+            } catch {
+                // Spotify player toggle will still work if browser storage is unavailable.
+            }
+        }
+    };
+
+    const handleExclusiveSpotifyPlayerToggle = () => {
+        const nextEnabled = !isSpotifyPlayerEnabled;
+        setSpotifyPlayerEnabled(nextEnabled);
+        try {
+            window.localStorage.setItem(
+                'project-katchup-spotify-player-enabled',
+                String(nextEnabled),
+            );
+        } catch {
+            // Spotify player toggle will still work if browser storage is unavailable.
+        }
+
+        if (nextEnabled && isYoutubePlayerEnabled) {
+            setYoutubePlayerEnabled(false);
+            try {
+                window.localStorage.setItem(
+                    'project-katchup-youtube-player-enabled',
+                    'false',
+                );
+            } catch {
+                // Youtube player toggle will still work if browser storage is unavailable.
+            }
         }
     };
 
@@ -718,6 +789,7 @@ export default function SmartFocusUI() {
                     taskActionNotice={taskActionNotice}
                     taskActionNoticeFading={isTaskActionNoticeFading}
                     isYoutubePlayerEnabled={isYoutubePlayerEnabled}
+                    isSpotifyPlayerEnabled={isSpotifyPlayerEnabled}
                     onLogout={handleLogout}
                     calendars={calendars}
                     onOpenCalendarManager={() => setCalendarManagerOpen(true)}
@@ -733,7 +805,9 @@ export default function SmartFocusUI() {
                         background={background}
                         onBackgroundChange={handleBackgroundChange}
                         isYoutubePlayerEnabled={isYoutubePlayerEnabled}
-                        onYoutubePlayerToggle={handleYoutubePlayerToggle}
+                        onYoutubePlayerToggle={handleExclusiveYoutubePlayerToggle}
+                        isSpotifyPlayerEnabled={isSpotifyPlayerEnabled}
+                        onSpotifyPlayerToggle={handleExclusiveSpotifyPlayerToggle}
                         isTaskManagerOpen={isTaskManagerOpen}
                         taskForm={taskForm}
                         isCreatingTask={isCreatingTask}
