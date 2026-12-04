@@ -1,11 +1,13 @@
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useState } from 'react';
+import { API_BASE_URL, storeSession } from '../services/apiClient.js';
 import { useTheme } from '../context/ThemeContext.jsx';
 
 export default function Authorize() {
     const location = useLocation();
     const navigate = useNavigate();
     const isRegister = location.pathname === '/register';
+    const { theme, toggleTheme } = useTheme();
     
     const [error, setError] = useState('');
     const [isLoading, setIsLoading] = useState(false);

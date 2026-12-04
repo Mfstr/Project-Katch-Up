@@ -2163,12 +2163,10 @@ html[data-theme="dark"] .task-compeltion-confirm-backdrop {
     .settings-panel {
         position: static;
         grid-area: controls;
-        display: flex;
-        flex: 0 1 auto;
-        flex-direction: row;
-        flex-wrap: nowrap;
+        display: grid;
+        grid-template-columns: repeat(6, minmax(0, 1fr));
         align-items: center;
-        justify-content: space-between;
+        justify-content: stretch;
         gap: clamp(3px, 1.2vw, 6px);
         width: min(100%, 258px);
         max-width: 100%;
@@ -2179,13 +2177,15 @@ html[data-theme="dark"] .task-compeltion-confirm-backdrop {
     }
 
     .settings-shortcut {
-        flex: 0 0 clamp(34px, 11vw, 40px);
-        width: clamp(34px, 11vw, 40px);
+        flex: none;
+        width: 100%;
+        min-width: 0;
         height: clamp(34px, 11vw, 40px);
         font-size: 22px;
     }
 
     .settings-panel button.settings-youtube-trigger,
+    .settings-panel button.settings-spotify-trigger,
     .settings-panel button.settings-theme-trigger {
         font-size: 21px;
     }
@@ -2331,9 +2331,24 @@ html[data-theme="dark"] .task-compeltion-confirm-backdrop {
         padding-top: 14px;
     }
 
+    .dashboard-spotify-music {
+        width: 100%;
+        min-width: 0;
+        margin-top: clamp(16px, 3.5vw, 22px);
+        padding-top: clamp(13px, 3vw, 17px);
+    }
+
     .youtube-player-frame {
         min-width: 0;
         min-height: 0;
+    }
+
+    .spotify-player-frame {
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        min-height: 176px;
+        border-radius: 10px;
     }
 
     .focus-statistics-panel {
