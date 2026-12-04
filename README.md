@@ -32,7 +32,17 @@
 * [Docker Desktop](https://www.docker.com/products/docker-desktop/) (v24.0+)
 * [Supabase CLI](https://supabase.com/docs/guides/cli/getting-started) (Installed globally or via npx)
 
-### Single-Command Launch (Recommended)
+### Standalone Docker Launch (`PK_DockerApp`)
+
+To run the entire stack (Frontend, Backend, Supabase Auth, PostgREST, Kong, and PostgreSQL) in an isolated Docker environment without installing Node.js or the Supabase CLI locally:
+
+```bash
+docker compose -f PK_DockerApp/docker-compose.yml up --build -d
+```
+
+Then open `http://localhost:5173` (demo account: `alex@example.com` / `password123`). See the full setup and configuration guide in [PK_DockerApp/README.md](PK_DockerApp/README.md).
+
+### Single-Command Launch (Local Dev)
 
 1. **Clone the repository:**
    ```bash
