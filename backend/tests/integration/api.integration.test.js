@@ -562,3 +562,25 @@ describe('Security hardening', () => {
     expect(response.body).toEqual({ status: 'ok' });
   });
 });
+
+describe('Query parameter bounds', () => {
+  it('clamps an oversized days value on GET /api/timer/insights', async () => {
+    const { getTimerInsights } = await import('../../src/insightsService.js');
+    getTimerInsights.mockResolvedValueOnce({ recommendations: [] });
+
+    await request(app).get('/api/timer/insights?days=3000000');
+
+    expect(getTimerInsights.mock.calls.at(-1)[1]).toBe(365);
+  });
+
+  it('clamps negative and huge limits on GET /api/timer/sessions', async () => {
+    const { getUserSessions } = await import('../../src/insightsService.js');
+    getUserSessions.mockResolvedValue([]);
+
+    await request(app).get('/api/timer/sessions?limit=-5');
+    expect(getUserSessions.mock.calls.at(-1)[1]).toBe(1);
+
+    await request(app).get('/api/timer/sessions?limit=99999999');
+    expect(getUserSessions.mock.calls.at(-1)[1]).toBe(500);
+  });
+});

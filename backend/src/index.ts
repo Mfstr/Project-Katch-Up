@@ -82,6 +82,13 @@ const sendServerError = (res: Response, err: unknown, context: string): void => 
   res.status(500).json({ error: 'Internal Server Error' });
 };
 
+/** Parses an integer query value, falling back to a default and clamping it to [min, max]. */
+const clampInt = (value: unknown, fallback: number, min: number, max: number): number => {
+  const parsed = typeof value === 'string' ? parseInt(value, 10) : NaN;
+  if (Number.isNaN(parsed)) return fallback;
+  return Math.min(max, Math.max(min, parsed));
+};
+
 const MAX_TITLE_LENGTH = 500;
 const MAX_TEXT_LENGTH = 5000;
 
@@ -215,8 +222,9 @@ app.get('/api/timer/status', (req: Request, res: Response) => {
 app.get('/api/timer/insights', async (req: Request, res: Response) => {
   try {
     const profileId = req.user!.id;
-    const days = req.query['days'] ? parseInt(String(req.query['days']), 10) : 7;
-    const insights = await getTimerInsights(profileId, isNaN(days) ? 7 : days, new Date(), getToken(req));
+    // Clamp: the statistics loop runs once per day, so an unbounded value could block the server.
+    const days = clampInt(req.query['days'], 7, 1, 365);
+    const insights = await getTimerInsights(profileId, days, new Date(), getToken(req));
     res.json(insights);
   } catch (err: unknown) {
     sendServerError(res, err, 'Error generating timer insights');
@@ -260,8 +268,8 @@ app.post('/api/timer/sessions', async (req: Request, res: Response) => {
 app.get('/api/timer/sessions', async (req: Request, res: Response) => {
   try {
     const profileId = req.user!.id;
-    const limit = req.query['limit'] ? parseInt(String(req.query['limit']), 10) : 100;
-    const sessions = await getUserSessions(profileId, isNaN(limit) ? 100 : limit, getToken(req));
+    const limit = clampInt(req.query['limit'], 100, 1, 500);
+    const sessions = await getUserSessions(profileId, limit, getToken(req));
     res.json(sessions);
   } catch (err: unknown) {
     sendServerError(res, err, 'Error retrieving pomodoro sessions');
