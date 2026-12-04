@@ -1,0 +1,33 @@
+# Stage 1: Build React + Vite frontend
+FROM node:22-alpine AS builder
+
+WORKDIR /app
+
+COPY frontend/package.json frontend/package-lock.json ./
+RUN npm ci
+
+COPY frontend/index.html frontend/vite.config.js ./
+COPY frontend/public ./public
+COPY frontend/src ./src
+
+ARG VITE_API_URL=http://localhost:5050
+ENV VITE_API_URL=$VITE_API_URL
+
+RUN npm run build
+
+# Stage 2: Serve static SPA bundle via Nginx
+FROM nginx:1.27-alpine AS runner
+
+COPY PK_DockerApp/nginx/nginx.conf /etc/nginx/conf.d/default.conf
+COPY --from=builder /app/dist /usr/share/nginx/html
+COPY PK_DockerApp/README.md /usr/share/doc/pk_dockerapp/README.md
+
+LABEL org.opencontainers.image.title="project-katch-up-frontend" \
+      org.opencontainers.image.description="Project Katch-Up React SPA served by Nginx (see /usr/share/doc/pk_dockerapp/README.md or PK_DockerApp/README.md for setup & usage)"
+
+EXPOSE 80
+
+HEALTHCHECK --interval=15s --timeout=5s --start-period=10s --retries=3 \
+  CMD wget --no-verbose --tries=1 --spider http://127.0.0.1:80/ || exit 1
+
+CMD ["nginx", "-g", "daemon off;"]

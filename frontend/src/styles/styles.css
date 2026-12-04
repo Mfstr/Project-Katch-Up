@@ -30,6 +30,31 @@
     --focus-message-border: #bdebd9;
     --focus-message-background: #edfbf5;
     --settings-panel-background: #fffdf6ef;
+    --button-label-color: #ffffff;
+    --danger-soft: #fff7f8;
+    --danger-border: #e8aab3;
+    --task-soft: #fff7f8;
+    --settings-shortcut-border: #f0a53b;
+    --settings-shortcut-text: #e88a00;
+    --settings-shortcut-background: #fffaf0;
+    --settings-shortcut-active: #ed970d;
+    --completed-task-border: #cbd8d0;
+    --completed-task-background: #f5f8f6;
+    --calendar-accent: #8b5cf6;
+    --calendar-accent-strong: #7c3aed;
+    --calendar-accent-soft: #f5f3ff;
+    --calendar-accent-border: #ddd6fe;
+    --calendar-surface: #f8fafc;
+    --calendar-border: #e2e8f0;
+    --calendar-muted: #64748b;
+    --calendar-delete-border: #fecdd3;
+    --streak-border: #f2d7bd;
+    --streak-background: #fff8f0;
+    --streak-number: #c45a20;
+    --streak-label: #87512f;
+    --focus-grid-line: #dfe9e1;
+    --chart-axis-text: #69816b;
+    --chart-hover: #218B4314;
 }
 
 * { box-sizing: border-box; }
@@ -138,7 +163,7 @@ button, a, .task-card, .refresh-tasks, .timer-controls button, .start-session, .
     flex: 0 0 auto;
     border: 1px solid transparent;
     background: var(--primary-color);
-    color: var(--surface-color);
+    color: var(--button-label-color);
     padding: 11px 15px;
     font-size: 13px;
     font-weight: 600;
@@ -157,7 +182,7 @@ button, a, .task-card, .refresh-tasks, .timer-controls button, .start-session, .
 }
 
 .logout-button:hover {
-    color: var(--surface-color);
+    color: var(--button-label-color);
     background: var(--danger-color);
 }
 
@@ -222,6 +247,52 @@ button, a, .task-card, .refresh-tasks, .timer-controls button, .start-session, .
     border: 0;
 }
 
+.dashboard-spotify-music {
+    margin-top: clamp(22px, 2.4vh, 30px);
+    padding-top: 18px;
+    border-top: 1px solid var(--border-color);
+}
+
+.dashboard-spotify-music-header {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin-bottom: 12px;
+}
+
+.dashboard-spotify-music-header h2 {
+    margin: 0;
+    color: var(--text-primary);
+    font: 600 clamp(17px, 1.35vw, 20px)/1.25 var(--font-heading);
+}
+
+.dashboard-spotify-music-header p {
+    margin: 0;
+    color: var(--text-secondary);
+    font-size: 12px;
+    line-height: 1.45;
+}
+
+.spotify-player-frame {
+    position: relative;
+    width: 100%;
+    min-width: 200px;
+    min-height: 152px;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid var(--glass-border);
+    background: #111;
+    box-shadow: var(--glass-shadow);
+}
+
+.spotify-player-frame iframe {
+    display: block;
+    width: 100%;
+    height: 152px;
+    border: 0;
+    border-radius: 12px;
+}
+
 .task-view-tabs {
     display: flex;
     align-items: center;
@@ -263,7 +334,7 @@ button, a, .task-card, .refresh-tasks, .timer-controls button, .start-session, .
 }
 
 .task-view-tab.is-active span {
-    color: var(--surface-color);
+    color: var(--button-label-color);
     background: var(--primary-color);
 }
 
@@ -295,9 +366,10 @@ button, a, .task-card, .refresh-tasks, .timer-controls button, .start-session, .
     cursor: not-allowed;
     opacity: 0.55;
 }
+
 .task-card.completed {
-    border-color: #cbd8d0;
-    background: #f5f8f6;
+    border-color: var(--completed-task-border);
+    background: var(--completed-task-background);
 }
 
 .task-card.completed .task-card-title {
@@ -431,7 +503,7 @@ button, a, .task-card, .refresh-tasks, .timer-controls button, .start-session, .
 
 .task-edit-save-button {
     border-color: var(--primary-color);
-    color: var(--surface-color);
+    color: var(--button-label-color);
     background: var(--primary-color);
 }
 
@@ -494,9 +566,9 @@ button, a, .task-card, .refresh-tasks, .timer-controls button, .start-session, .
     align-self: stretch;
     min-width: 82px;
     padding: 10px 14px;
-    border: 1px solid #e8aab3;
+    border: 1px solid var(--danger-border);
     color: var(--danger-color);
-    background: #fff7f8;
+    background: var(--danger-soft);
     font-size: 12px;
     font-weight: 700;
     cursor: pointer;
@@ -505,7 +577,7 @@ button, a, .task-card, .refresh-tasks, .timer-controls button, .start-session, .
 
 .task-delete-button:hover:not(:disabled) {
     border-color: var(--danger-color);
-    color: var(--surface-color);
+    color: var(--button-label-color);
     background: var(--danger-color);
 }
 
@@ -629,22 +701,22 @@ button, a, .task-card, .refresh-tasks, .timer-controls button, .start-session, .
 }
 
 .timer-start, .start-session {
-    color: var(--surface-color);
+    color: var(--button-label-color);
     background: var(--primary-color);
 }
 
 .timer-pause {
-    color: var(--surface-color);
+    color: var(--button-label-color);
     background: var(--navigation-color);
 }
 
 .timer-stop {
-    color: var(--surface-color);
+    color: var(--button-label-color);
     background: var(--danger-color);
 }
 
 .timer-reset {
-    color: var(--surface-color);
+    color: var(--button-label-color);
     background: var(--task-color);
 }
 
@@ -729,18 +801,44 @@ button:disabled {
     background-size: 22px 22px, 22px 22px, cover;
 }
 
-.settings-panel {
+.smart-focus-logo-and-settings {
     grid-area: settings;
     position: relative;
     z-index: 20;
-    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    align-self: start;
+    gap: 10px;
+    min-width: 0;
+    width: 100%;
+}
+
+.project-katchup-logo {
+    display: block;
+    flex: 0 0 auto;
+    width: min(100%, 96px);
+    height: auto;
+    aspect-ratio: 2000 / 1885;
+    object-fit: contain;
+    object-position: center;
+    filter: drop-shadow(0 2px 5px #00000024);
+}
+
+.settings-panel {
+    position: relative;
+    z-index: 20;
+    height: auto;
     min-height: 0;
     align-self: stretch;
     display: flex;
     flex-direction: column;
     align-items: center;
+    align-self: center;
     gap: 12px;
     min-width: 0;
+    min-height: 0;
     padding: 14px 10px;
     border: 1px solid var(--navigation-color);
     background: var(--settings-panel-background);
@@ -753,9 +851,9 @@ button:disabled {
     width: 54px;
     height: 54px;
     padding: 0;
-    border: 1px solid #f0a53b;
-    color: #e88a00;
-    background: #fffaf0;
+    border: 1px solid var(--settings-shortcut-border);
+    color: var(--settings-shortcut-text);
+    background: var(--settings-shortcut-background);
     font-size: 29px;
     line-height: 1;
 }
@@ -765,8 +863,8 @@ button.settings-shortcut {
 }
 
 .settings-shortcut.is-active, button.settings-shortcut:hover {
-    color: var(--surface-color);
-    background: #ed970d;
+    color: var(--button-label-color);
+    background: var(--settings-shortcut-active);
 }
 
 .settings-panel button.settings-youtube-trigger {
@@ -787,6 +885,21 @@ button.settings-shortcut {
 }
 
 .settings-panel button.settings-youtube-trigger:not(.is-active):hover {
+    border-color: var(--primary-color);
+    color: var(--primary-color);
+    background: var(--primary-soft);
+}
+
+.settings-panel button.settings-theme-trigger {
+    border-color: var(--border-color);
+    color: var(--text-primary);
+    background: var(--surface-muted);
+    font-size: 27px;
+    transition: color 160ms ease, background-color 160ms ease, border-color 160ms ease;
+}
+
+.settings-panel button.settings-theme-trigger:hover,
+.settings-panel button.settings-theme-trigger.is-active {
     border-color: var(--primary-color);
     color: var(--primary-color);
     background: var(--primary-soft);
@@ -839,6 +952,34 @@ button.settings-shortcut {
     backdrop-filter: blur(14px);
 }
 
+.auth-theme-toggle {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    display: grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    padding: 0;
+    border: 1px solid var(--border-color);
+    color: var(--text-primary);
+    background: var(--surface-muted);
+    font-size: 21px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.auth-theme-toggle:hover {
+    border-color: var(--primary-color);
+    color: var(--primary-color);
+    background: var(--primary-soft);
+}
+
+.auth-theme-toggle:focus-visible {
+    outline: 3px solid color-mix(in srgb, var(--primary-color) 30% transparent);
+    outline-offset: 2px;
+}
+
 .auth-page h1 {
     margin: 0 0 25px;
     font: 700 32px/1.1 var(--font-heading);
@@ -873,7 +1014,7 @@ button.settings-shortcut {
 .auth-page form button {
     min-height: 46px;
     margin-top: 12px;
-    color: var(--surface-color);
+    color: var(--button-label-color);
     background: var(--primary-color);
     font-weight: 600;
     cursor: pointer;
@@ -893,25 +1034,25 @@ button.settings-shortcut {
 .settings-task-trigger {
     border-color: var(--task-color);
     color: var(--task-color);
-    background: #f2f7ff;
+    background: var(--task-soft);
 }
 
 .settings-task-trigger.is-active,
 button.settings-task-trigger:hover {
-    color: var(--surface-color);
+    color: var(--button-label-color);
     background: var(--task-color);
 }
 
 .settings-calendar-trigger {
-    border-color: #8b5cf6;
-    color: #8b5cf6;
-    background: #f5f3ff;
+    border-color: var(--calendar-accent);
+    color: var(--calendar-accent);
+    background: var(--calendar-accent-soft);
 }
 
 .settings-calendar-trigger.is-active,
 button.settings-calendar-trigger:hover {
-    color: var(--surface-color);
-    background: #8b5cf6;
+    color: var(--button-label-color);
+    background: var(--calendar-accent);
 }
 
 .task-manager-panel {
@@ -1015,7 +1156,7 @@ button.settings-calendar-trigger:hover {
     margin-top: 5px;
     padding: 9px 12px;
     border: 1px solid transparent;
-    color: var(--surface-color);
+    color: var(--button-label-color);
     background: var(--primary-color);
     font-size: 12px;
     font-weight: 700;
@@ -1239,7 +1380,7 @@ button.settings-calendar-trigger:hover {
     min-height: 30px;
     padding: 6px 12px;
     border: 1px solid var(--primary-color);
-    color: var(--surface-color);
+    color: var(--button-label-color);
     font-family: var(--font-body);
     font-size: 11px;
     font-weight: 700;
@@ -1336,8 +1477,8 @@ button.settings-calendar-trigger:hover {
     gap: 7px;
     min-width: 0;
     padding: 7px 10px;
-    border: 1px solid #f2d7bd;
-    background: #fff8f0;
+    border: 1px solid var(--streak-border);
+    background: var(--streak-background);
 }
 
 .focus-streak-flame {
@@ -1353,13 +1494,13 @@ button.settings-calendar-trigger:hover {
 }
 
 .focus-streak-number {
-    color: #c45a20;
+    color: var(--streak-number);
     font: 800 clamp(23px, 1.9vw, 28px)/1 var(--font-heading);
     font-variant-numeric: tabular-nums;
 }
 
 .focus-streak-label {
-    color: #87512f;
+    color: var(--streak-label);
     font-size: 9px;
     font-weight: 700;
     letter-spacing: 0.04em;
@@ -1473,8 +1614,8 @@ button.settings-calendar-trigger:hover {
     gap: 12px;
     padding: 10px 16px;
     margin-bottom: 16px;
-    background: #f8fafc;
-    border: 1px solid #e2e8f0;
+    background: var(--calendar-surface);
+    border: 1px solid var(--calendar-border);
     border-radius: 8px;
     font-size: 13px;
 }
@@ -1486,6 +1627,7 @@ button.settings-calendar-trigger:hover {
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
+    color: var(--text-primary);
 }
 
 .calendar-dashboard-icon {
@@ -1499,16 +1641,16 @@ button.settings-calendar-trigger:hover {
     font-weight: 600;
     background: var(--surface-color);
     color: var(--text-primary);
-    border: 1px solid #cbd5e1;
+    border: 1px solid var(--calendar-border);
     border-radius: 6px;
     cursor: pointer;
     transition: all 0.2s ease;
 }
 
 .calendar-dashboard-btn:hover {
-    background: #8b5cf6;
-    color: #ffffff;
-    border-color: #8b5cf6;
+    background: var(--calendar-accent);
+    color: var(--button-label-color);
+    border-color: var(--calendar-accent);
 }
 
 .calendar-subheading {
@@ -1532,7 +1674,7 @@ button.settings-calendar-trigger:hover {
     gap: 12px;
     padding: 10px 14px;
     background: var(--surface-color);
-    border: 1px solid #e2e8f0;
+    border: 1px solid var(--calendar-border);
     border-radius: 6px;
     box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
 }
@@ -1557,7 +1699,7 @@ button.settings-calendar-trigger:hover {
 
 .calendar-card-url {
     font-size: 10px;
-    color: #64748b;
+    color: var(--calendar-muted);
     font-family: monospace;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -1575,17 +1717,17 @@ button.settings-calendar-trigger:hover {
     padding: 5px 9px;
     font-size: 11px;
     font-weight: 600;
-    color: #8b5cf6;
-    background: #f5f3ff;
-    border: 1px solid #ddd6fe;
+    color: var(--calendar-accent);
+    background: var(--calendar-accent-soft);
+    border: 1px solid var(--calendar-accent-border);
     border-radius: 4px;
     cursor: pointer;
     transition: all 0.15s ease;
 }
 
 .calendar-sync-btn:hover:not(:disabled) {
-    background: #8b5cf6;
-    color: #ffffff;
+    background: var(--calendar-accent);
+    color: var(--button-label-color);
 }
 
 .calendar-delete-btn {
@@ -1594,7 +1736,7 @@ button.settings-calendar-trigger:hover {
     font-weight: 600;
     color: var(--danger-color);
     background: var(--error-background);
-    border: 1px solid #fecdd3;
+    border: 1px solid var(--calendar-delete-border);
     border-radius: 4px;
     cursor: pointer;
     transition: all 0.15s ease;
@@ -1602,7 +1744,7 @@ button.settings-calendar-trigger:hover {
 
 .calendar-delete-btn:hover:not(:disabled) {
     background: var(--danger-color);
-    color: #ffffff;
+    color: var(--button-label-color);
 }
 
 .calendar-loading,
@@ -1614,10 +1756,738 @@ button.settings-calendar-trigger:hover {
 }
 
 .calendar-add-button {
-    background: #8b5cf6 !important;
-    border-color: #7c3aed !important;
+    background: var(--calendar-accent) !important;
+    border-color: var(--calendar-accent-strong) !important;
 }
 
 .calendar-add-button:hover:not(:disabled) {
-    background: #7c3aed !important;
+    background: var(--calendar-accent-strong) !important;
+}
+
+html[data-theme="dark"] {
+    color-scheme: dark;
+    --primary-color: #65d18a;
+    --primary-soft: #1b3a29;
+    --navigation-color: #e8bd35;
+    --timer-color: #ff7777;
+    --task-color: #91c5ff;
+    --task-hover: #65d18a26;
+    --surface-color: #171d21;
+    --surface-muted: #222b31;
+    --glass-background: #222b31ed;
+    --glass-border: #405058;
+    --glass-shadow: 0 12px 32px #00000070;
+    --text-primary: #f1f5f2;
+    --text-secondary: #b5c1bb;
+    --border-color: #40564a;
+    --danger-color: #ff8294;
+    --success-color: #6cdbb1;
+    --error-background: #3a2229;
+    --focus-message-border: #356b55;
+    --focus-message-background: #1c382c;
+    --settings-panel-background: #20292eee;
+    --button-label-color: #142019;
+    --danger-soft: #3a252b;
+    --danger-border: #78434d;
+    --task-soft: #1e3042;
+    --settings-shortcut-border: #755529;
+    --settings-shortcut-text: #ffd08a;
+    --settings-shortcut-background: #342a1d;
+    --settings-shortcut-active: #e8a52e;
+    --completed-task-border: #3e5148;
+    --completed-task-background: #202a26;
+    --calendar-accent: #b69cff;
+    --calendar-accent-strong: #c3aaff;
+    --calendar-accent-soft: #332849;
+    --calendar-accent-border: #625184;
+    --calendar-surface: #202a30;
+    --calendar-border: #3e4b53;
+    --calendar-muted: #aab8c3;
+    --calendar-delete-border: #78434d;
+    --streak-border: #6c4c38;
+    --streak-background: #382a22;
+    --streak-number: #ffb477;
+    --streak-label: #e6bd9d;
+    --focus-grid-line: #3c4b43;
+    --chart-axis-text: #b5c1bb;
+    --chart-hover: #65d18a25;
+}
+
+html[data-theme="dark"] body {
+    background: var(--surface-color);
+}
+
+html[data-theme="dark"] .smart-focus-ui.workspace-background-paper {
+    background-image: radial-gradient(#596052 0.55px, transparent 0.55px), linear-gradient(135deg, #202821, #171e1b);
+}
+
+html[data-theme="dark"] .smart-focus-ui.workspace-background-greenery {
+    background-image: radial-gradient(ellipse at 8% 12%, #294334 0, transparent 35%), radial-gradient(ellipse at 92% 88%, #253d32 0, transparent 34%), linear-gradient(135deg, #18231d, #1c2921);
+}
+
+html[data-theme="dark"] .smart-focus-ui.workspace-background-sunset {
+    background-image: radial-gradient(ellipse at 10% 10%, #48332c 0, transparent 38%), radial-gradient(ellipse at 90% 85%, #432e36 0, transparent 38%), linear-gradient(135deg, #241f20, #2b2022);
+}
+
+html[data-theme="dark"] .smart-focus-ui.workspace-background-blue-grid {
+    background-image: linear-gradient(#34485a 1px, transparent 1px), linear-gradient(90deg, #34485a 1px, transparent 1px), linear-gradient(135deg, #18232d, #1b2833);
+}
+
+html[data-theme="dark"] .task-create-form label span {
+    color: #aeb9b3;
+}
+
+html[data-theme="dark"] .calendar-dashboard-btn:hover,
+html[data-theme="dark"] .calendar-sync-btn:hover:not(:disabled) {
+    color: var(--button-label-color);
+    background: var(--calendar-accent);
+    border-color: var(--calendar-accent);
+}
+
+html[data-theme="dark"], .calendar-add-button {
+    color: var(--button-label-color);
+}
+
+html[data-theme="dark"] .calendar-card-item {
+    box-shadow: 0 1px 3px #00000035;
+}
+
+html[data-theme="dark"] .task-card-completed {
+    color: var(--text-secondary)
+}
+
+html[data-theme="dark"] .auth-theme-toggle {
+    border-color: var(--border-color);
+}
+
+.task-completion-confirm-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    display: grid;
+    place-items: center;
+    padding: 20px;
+    background: #141c1794;
+    -webkit-backdrop-filter: blur(3px);
+    backdrop-filter: blur(3px);
+}
+
+.task-completion-confirm-dialog {
+    display: grid;
+    justify-items: center;
+    gap: 12px;
+    width: min(100%, 440px);
+    padding: 28px clamp(20px, 5vw, 34px);
+    border: 1px solid var(--border-color);
+    color: var(--text-primary);
+    background: var(--surface-color);
+    box-shadow: 0 20px 60px #0000003D;
+    text-align: center;
+}
+
+.task-completion-confirm-icon {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    color: var(--success-color);
+    background: var(--primary-soft);
+    font-size: 25px;
+    font-weight: 800;
+}
+
+.task-completion-confirm-dialog h2 {
+    margin: 2px 0 0;
+    color: var(--text-primary);
+    font-family: var(--font-heading);
+    font-size: 21px;
+}
+
+.task-completion-confirm-dialog p {
+    margin: 0;
+    color: var(--text-secondary);
+    font-size: 14px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.task-completion-confirm-dialog p strong {
+    color: var(--text-primary);
+}
+
+.task-completion-confirm-actions {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    width: 100%;
+    margin-top: 8px;
+}
+
+.task-completion-confirm-cancel,
+.task-completion-confirm-submit {
+    min-width: 130px;
+    padding: 11px 16px;
+    border: 1px solid var(--border-color);
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: color .15s ease, background-color .15s ease, border-color .15s ease, box-shadow .15s ease;
+}
+
+.task-completion-confim-cancel {
+    color: var(--text-primary);
+    background: var(--surface-muted);
+}
+
+.task-completion-confirm-cancel:hover {
+    border-color: var(--primary-color);
+    background: var(--primary-soft);
+}
+
+.task-completion-confirm-submit {
+    border-color: var(--primary-color);
+    color: #fff;
+    background: var(--primary-color);
+}
+
+.task-completion-confirm-submit:hover {
+    filter: brightness(.94);
+    box-shadow: 0 5px 14px var(--task-hover);
+}
+
+.task-completion-confim-cancel:focus-visible,
+.task-completion-confirm-submit:focus-visible {
+    outline: 3px solid color-mix(in srgb, var(--primary-color) 35%, transparent);
+    outline-offset: 2px;
+}
+
+html[data-theme="dark"] .task-compeltion-confirm-backdrop {
+    background: #000000AD;
+}
+
+/* Desktop */
+@media (min-width: 901px) {
+    .home-page,
+    .home-page > main,
+    .home-smart-focus {
+        width: 100%;
+        height: 100%;
+        min-height: 0;
+        overflow: hidden;
+    }
+
+    .smart-focus-ui {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, .95fr) 108px;
+        grid-template-rows: minmax(0, 1fr) auto;
+        grid-template-areas:
+            'timer tasks settings'
+            'session session settings';
+        gap: clamp(12px, 1.5vw, 22px);
+        width: 100%;
+        height: 100vh;
+        height: 100dvh;
+        min-height: 0;
+        padding: clamp(16px, 2.3vw, 28px);
+        overflow: hidden;
+    }
+
+    .pomodoro-timer {
+        grid-area: timer;
+        min-height: 0;
+    }
+
+    .dashboard {
+        grid-area: tasks;
+        min-height: 0;
+        overflow-y: auto;
+    }
+
+    .smart-focus-logo-and-settings {
+        grid-area: settings;
+        flex-direction: column;
+        align-items: center;
+        align-self: start;
+        justify-content: flex-start;
+        width: 100%;
+    }
+
+    .project-katchup-logo {
+        width: min(100%, 96px);
+    }
+
+    .settings-panel {
+        position: relative;
+        flex-direction: column;
+        align-items: center;
+        width: min(100%, 82px);
+        max-width: none;
+    }
+
+    .smart-focus-session-button {
+        grid-area: session;
+    }
+}
+
+/* Tablet and Half of Desktop */
+@media (min-width: 701px) and (max-width: 900px) {
+    .home-page,
+    .home-page > main,
+    .home-smart-focus {
+        height: auto;
+        min-height: 100dvh;
+        overflow: visible;
+    }
+
+    .smart-focus-ui {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        grid-template-rows: auto minmax(480px, auto) auto;
+        grid-template-areas:
+            "settings settings"
+            "timer tasks"
+            "session session";
+        gap: 14px;
+        height: auto;
+        min-height: 100dvh;
+        padding: 18px;
+        overflow: visible;
+        background-attachment: scroll;
+    }
+
+    .smart-focus-logo-and-settings {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+        align-self: stretch;
+        gap: 12px;
+        min-width: 0;
+    }
+
+    .project-katchup-logo {
+        width: min(100%, 72px);
+    }
+
+    .settings-panel {
+        position: static;
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+        gap: 6px;
+        width: auto;
+        max-width: calc(100% - 84px);
+        padding: 6px;
+    }
+
+    .settings-shortcut {
+        flex: 0 0 44px;
+        width: 44px;
+        height: 44px;
+        font-size: 24px;
+    }
+
+    .task-manager-panel,
+    .background-selector {
+        top: calc(100% + 8px);
+        right: 0;
+        left: auto;
+        width: min(400px, calc(100vw - 36px));
+        max-width: calc(100vw - 36px);
+        max-height: min(68dvh, 620px);
+    }
+
+    .dashboard,
+    .pomodoro-timer {
+        min-height: 480px;
+    }
+
+    .timer-display {
+        width: min(270px, 34vw, 100%);
+    }
+}
+
+/* Smart Phone */
+@media (max-width: 700px) {
+    .home-page,
+    .home-page > main,
+    .home-smart-focus {
+        height: auto;
+        min-height: 100dvh;
+        overflow: visible;
+    }
+
+    .smart-focus-ui {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: auto;
+        grid-template-areas:
+            "settings"
+            "timer"
+            "tasks"
+            "session";
+        gap: 12px;
+        width: 100%;
+        height: auto;
+        min-height: 100dvh;
+        padding:
+            max(12px, env(safe-area-inset-top))
+            max(12px, env(safe-area-inset-right))
+            max(18px env(safe-area-inset-bottom))
+            max(12px, env(safe-area-inset-left));
+        overflow: visible;
+        background-attachment: scroll;
+    }
+
+    .smart-focus-logo-and-settings {
+        position: relative;
+        grid-area: settings;
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr);
+        grid-template-areas: "logo controls";
+        align-items: center;
+        justify-content: space-between;
+        align-self: stretch;
+        gap: 8px;
+        width: 100%;
+        min-width: 0;
+        z-index: 40;
+    }
+
+    .project-katchup-logo {
+        grid-area: logo;
+        width: clamp(42px, 14vw, 54px);
+        max-width: 100%;
+        height: auto;
+        margin: 0;
+    }
+
+    .settings-panel {
+        position: static;
+        grid-area: controls;
+        display: grid;
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+        align-items: center;
+        justify-content: stretch;
+        gap: clamp(3px, 1.2vw, 6px);
+        width: min(100%, 258px);
+        max-width: 100%;
+        min-width: 0;
+        justify-self: end;
+        padding: 5px;
+        overflow: visible;
+    }
+
+    .settings-shortcut {
+        flex: none;
+        width: 100%;
+        min-width: 0;
+        height: clamp(34px, 11vw, 40px);
+        font-size: 22px;
+    }
+
+    .settings-panel button.settings-youtube-trigger,
+    .settings-panel button.settings-spotify-trigger,
+    .settings-panel button.settings-theme-trigger {
+        font-size: 21px;
+    }
+
+    .task-manager-panel,
+    .background-selector {
+        position: absolute;
+        top: calc(100% + 8px);
+        right: 0;
+        left: 0;
+        width: 100%;
+        max-width: 100%;
+        max-height: min(70dvh, 620px);
+        margin: 0;
+        padding: 16px;
+        overflow-x: hidden;
+        overflow-y: auto;
+    }
+
+    .dashboard {
+        grid-area: tasks;
+        min-height: 0;
+        max-height: none;
+        padding: 16px;
+        overflow: visible;
+    }
+
+    .dashboard-header {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+        margin-bottom: 16px;
+    }
+
+    .dashboard-header h1 {
+        font-size: 25px;
+    }
+
+    .dashboard-header-actions {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        width: 100%;
+        gap: 8px;
+    }
+
+    .refresh-tasks,
+    .logout-button {
+        min-width: 0;
+        min-height: 42px;
+        padding: 9px 10px;
+        font-size: 12px;
+    }
+
+    .calendar-dashboard-bar {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+        padding: 12px;
+    }
+
+    .calendar-dashboard-info {
+        min-width: 0;
+        overflow: visible;
+        white-space: normal;
+        overflow-wrap: anywhere;
+    }
+
+    .calendar-dashboard-label {
+        min-width: 0;
+        line-height: 1.45;
+        overflow-wrap: anywhere;
+    }
+
+    .calendar-dashboard-btn {
+        width: 100%;
+        min-height: 40px;        
+    }
+
+    .task-view-tabs {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 5px;
+        padding-bottom: 8px;
+    }
+
+    .task-view-tab {
+        justify-content: center;
+        min-width: 0;
+        padding: 9px 5px;
+        font-size: 11px;
+    }
+
+    .task-filer-toolbar {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 9px;
+    }
+
+    .task-list-item {
+        grid-template-columns: 24px minmax(0, 1fr);
+        gap: 7px;
+    }
+
+    .task-card {
+        padding: 14px;
+    }
+
+    .task-card-title {
+        font-size: 14px;
+        overflow-wrap: anywhere;
+    }
+
+    .task-card-description {
+        font-size: 12px;
+        overflow-wrap: anywhere;
+    }
+
+    .task-actions {
+        grid-column: 2;
+        flex-direction: row;
+        justify-content: flex-end;
+        gap: 7px;
+    }
+
+    .task-edit-button,
+    .task-delete-button {
+        flex: 1 1 0;
+        min-width: 0;
+        min-height: 40px;
+        padding: 8px 9px;
+    }
+
+    .task-edit-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .task-edit-actions {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .dashboard-youtube-music {
+        margin-top: 18px;
+        padding-top: 14px;
+    }
+
+    .dashboard-spotify-music {
+        width: 100%;
+        min-width: 0;
+        margin-top: clamp(16px, 3.5vw, 22px);
+        padding-top: clamp(13px, 3vw, 17px);
+    }
+
+    .youtube-player-frame {
+        min-width: 0;
+        min-height: 0;
+    }
+
+    .spotify-player-frame {
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        min-height: 176px;
+        border-radius: 10px;
+    }
+
+    .focus-statistics-panel {
+        margin-top: 18px;
+        padding: 14px 10px 10px;
+    }
+
+    .focus-statisics-header {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .focus-statisics-header-metrics {
+        flex-wrap: wrap;
+        justify-content: flex-start;
+        width: 100%;
+    }
+
+    .focus-statistics-chart {
+        height: 190px;
+    }
+
+    .pomodoro-timer {
+        grid-area: timer;
+        min-height: 0;
+        padding: 18px 14px;
+    }
+
+    .timer-header h2 {
+        margin-bottom: 12px;
+        font-size: 14px;
+    }
+
+    .timer-display {
+        width: min(72vw, 260px, 100%);
+        margin-bottom: 16px;
+        border-width: 8px;
+        font-size: clamp(48px, 14vw, 66px);
+    }
+
+    .timer-task {
+        margin-bottom: 16px;
+        font-size: 13px;
+    }
+
+    .timer-controls {
+        gap: 8px;
+    }
+
+    .timer-controls button {
+        flex: 1 1 76px;
+        min-width: 0;
+        min-height: 44px;
+        padding: 10px 12px;
+        font-size: 13px;
+    }
+
+    .smart-focus-session-button {
+        grid-area: session;
+        min-height: 48px;
+    }
+
+    .start-session {
+        min-height: 48px;
+        padding: 12px 14px;
+        font-size: 14px;
+    }
+
+    .empty-state {
+        padding: 20px 10px;
+        text-align: center;
+        font-size: 13px;
+    }
+
+    .calendar-card-item {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+    }
+
+    .calendar-card-details {
+        min-width: 0;
+        width: 100%;
+    }
+
+    .calendar-card-url {
+        max-width: 100%;
+    }
+    
+    .calendar-card-actions {
+        width: 100%;
+    }
+
+    .calendar-card-actions button {
+        flex: 1 1 0;
+        min-height: 38px;
+    }
+
+    .auth-page {
+        width: min(400px, calc(100% - 24px));
+        margin: max(16px, env(safe-area-inset-top)) auto 20px;
+        padding: 58px 20px 24px;
+    }
+
+    .auth-pat h1 {
+        font-size: 28px;
+    }
+
+    .task-completion-confirm-backdrop {
+        padding: 12px;
+    }
+
+    .task-completion-confirm-dialog {
+        gap: 10px;
+        padding: 22px 16px;
+    }
+
+    .task-completion-confirm-dialog h2 {
+        font-size: 19px;
+    }
+
+    .task-completion-confim-actions {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+    }
+
+    .task-completion-confirm-cancel,
+    .task-completion-confirm-submit {
+        min-width: 0;
+        min-height: 42px;
+        padding: 9px 8px;
+    }
+
+    .smart-focus-message,
+    .smart-focus-error {
+        top: max(10px, env(safe-area-inset-top));
+        width: calc(100vw - 24px);
+        padding: 10px 12px;
+        font-size: 12px;
+    }
 }

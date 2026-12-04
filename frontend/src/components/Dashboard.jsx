@@ -10,7 +10,7 @@ function normalizeTasks(task) {
         dueDate: task?.dueDate ?? task?.due_date ?? null,
         createdAt: task?.createdAt ?? task?.created_at ?? null,
         isComplete: Boolean(task?.isComplete ?? task?.is_complete ?? false),
-        durationSeconds: task?.durationSeconds ?? task?.duration_seconds ?? 20 * 60,
+        durationSeconds: task?.durationSeconds ?? task?.duration_seconds ?? 25 * 60,
     };
 }
 
@@ -129,6 +129,7 @@ export default function Dashboard({
     taskActionNotice = '',
     taskActionNoticeFading = false,
     isYoutubePlayerEnabled = true,
+    isSpotifyPlayerEnabled = false,
     onLogout,
     calendars = [],
     onOpenCalendarManager = () => {},
@@ -142,6 +143,7 @@ export default function Dashboard({
     const [editingTaskId, setEditingTaskId] = useState(null);
     const [editForm, setEditForm] = useState(EMPTY_EDIT_FORM);
     const [editError, setEditError] = useState('');
+    const [pendingCompletionTask, setPendingCompletionTask] = useState(null);
 
     const loadTasks = useCallback(async () => {
         setLoading(true);
@@ -221,7 +223,21 @@ export default function Dashboard({
 
     const handleCompletionChange = async (task, isComplete) => {
         if (!onUpdateTask || task.id == null) return;
-        await onUpdateTask(task, { is_complete: isComplete });
+        
+        if (isComplete) {
+            setPendingCompletionTask(task);
+            return;
+        }
+        
+        await onUpdateTask(task, { is_complete: false });
+    };
+
+    const handleConfirmTaskCompletion = async () => {
+        if (!pendingCompletionTask || !onUpdateTask) return;
+
+        const taskToComplete = pendingCompletionTask;
+        setPendingCompletionTask(null);
+        await onUpdateTask(taskToComplete, { is_complete: true });
     };
 
     const handleEditOpen = (task) => {
@@ -401,7 +417,7 @@ export default function Dashboard({
 
                 {!isLoading && !error && groupedTasks.map((group) => (
                     <section className={`task-group${group.id === 'overdue-view' ? ' is-overdue-group' : ''}`} key={group.id}>
-                        {group.title && (
+                        {group.title && (taskView !== 'completed' || group.tasks.length > 0) && (
                             <div className={`task-group-header${group.id === 'overdue-view' ? ' is-overdue' : ''}`}>
                                 <div>
                                     <h2>{group.title}</h2>
@@ -581,6 +597,69 @@ export default function Dashboard({
                     </div>
                 </section>
             )}
+
+            {isSpotifyPlayerEnabled && (
+                <section className="dashboard-spotify-music">
+                    <div className="dashboard-spotify-music-header">
+                        <h2 id="dashboard-spotify-music-heading">Spotify Study Playlist</h2>
+                        <p>Play background music while you work on your tasks.</p>
+                    </div>
+
+                    <div className="spotify-player-frame">
+                        <iframe
+                            data-testid="embed-iframe"
+                            src="https://open.spotify.com/embed/playlist/37i9dQZF1DX8wtrGDH81Oa?utm_source=generator&si=78d126ab98d04771"
+                            width="100%"
+                            height="152"
+                            allowFullScreen
+                            allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+                            loading="lazy"
+                            title="Spotify Study Playlist"
+                        />
+                    </div>
+                </section>
+            )}
+
+            {pendingCompletionTask && (
+                <div
+                    className="task-completion-confirm-backdrop"
+                    onClick={(event) => {
+                        if (event.target === event.currentTarget) {
+                            setPendingCompletionTask(null);
+                        }
+                    }}
+                >
+                    <section
+                        className="task-completion-confirm-dialog"
+                        role="dialog"
+                    >
+                        <div className="task-completion-confirm-icon">✓</div>
+                        <h2 id="task-completion-confirm-title">Complete this task?</h2>
+                        <p id="task-completion-confirm message">
+                            Are you sure you want to mark <strong>{pendingCompletionTask.title}</strong> as complete?
+                            It will be moved to your completed tasks list.
+                        </p>
+                        <div className="task-completion-confirm-actions">
+                            <button
+                                type="button"
+                                className="task-completion-confirm-cancel"
+                                onClick={() => setPendingCompletionTask(null)}
+                                autoFocus
+                            >
+                                Cancel
+                            </button>
+                            <button
+                                type="button"
+                                className="task-completion-confirm-submit"
+                                onClick={handleConfirmTaskCompletion}
+                            >
+                                Complete Task
+                            </button>
+                        </div>
+                    </section>
+                </div>
+            )}
+
         </section>
     );
 }

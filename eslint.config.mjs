@@ -81,4 +81,14 @@ export default tseslint.config(
       },
     },
   },
+  {
+   files: ['backend/tests/load-tests/**/*.js'],
+   languageOptions: {
+      globals: {
+        __ENV: 'readonly',
+       __VU: 'readonly',
+       __ITER: 'readonly',
+      },
+    },
+  }
 );

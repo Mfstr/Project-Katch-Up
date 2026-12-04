@@ -23,7 +23,7 @@ import PomodoroTimer from './PomodoroTimer.jsx';
 import SettingsPanel from './SettingsPanel.jsx';
 import InsightAlert from './InsightAlert.jsx';
 
-const DEFAULT_FOCUS_SECONDS = 20 * 60;
+const DEFAULT_FOCUS_SECONDS = 25 * 60;
 const SHORT_BREAK_SECONDS = 5 * 60;
 const EMPTY_TASK_FORM = { title: '', description: '', dueDate: '' };
 const EMPTY_CALENDAR_FORM = { name: '', url: '', description: '' };
@@ -125,6 +125,14 @@ export default function SmartFocusUI() {
             return false;
         }
     });
+
+    const [isSpotifyPlayerEnabled, setSpotifyPlayerEnabled] = useState(() => {
+     try {
+         return window.localStorage.getItem('project-katchup-spotify-player-enabled') === 'true';
+     } catch {
+         return false;
+     }
+ });
 
     const updateSessionStarted = useCallback((started) => {
         setHasStartedSession(started);
@@ -371,6 +379,69 @@ export default function SmartFocusUI() {
             );
         } catch {
             // Youtube player toggle will still work if the current page's storage is unavailable.
+        }
+    };
+
+    const handleSpotifyPlayerToggle = () => {
+         const nextEnabled = !isSpotifyPlayerEnabled;
+         setSpotifyPlayerEnabled(nextEnabled);
+         try {
+             window.localStorage.setItem(
+                 'project-katchup-spotify-player-enabled',
+                 String(nextEnabled),
+          );
+      } catch {
+             // Spotify player toggle will still work if browser storage is unavailable.
+         }
+    };
+
+    const handleExclusiveYoutubePlayerToggle = () => {
+        const nextEnabled = !isYoutubePlayerEnabled;
+        setYoutubePlayerEnabled(nextEnabled);
+        try {
+            window.localStorage.setItem(
+                'project-katchup-youtube-player-enabled',
+                String(nextEnabled),
+            );
+        } catch {
+            // Youtube player toggle will still work if browser storage is unavailable.
+        }
+
+        if (nextEnabled && isSpotifyPlayerEnabled) {
+            setSpotifyPlayerEnabled(false);
+            try {
+                window.localStorage.setItem(
+                    'project-katchup-spotify-player-enabled',
+                    'false',
+                );
+            } catch {
+                // Spotify player toggle will still work if browser storage is unavailable.
+            }
+        }
+    };
+
+    const handleExclusiveSpotifyPlayerToggle = () => {
+        const nextEnabled = !isSpotifyPlayerEnabled;
+        setSpotifyPlayerEnabled(nextEnabled);
+        try {
+            window.localStorage.setItem(
+                'project-katchup-spotify-player-enabled',
+                String(nextEnabled),
+            );
+        } catch {
+            // Spotify player toggle will still work if browser storage is unavailable.
+        }
+
+        if (nextEnabled && isYoutubePlayerEnabled) {
+            setYoutubePlayerEnabled(false);
+            try {
+                window.localStorage.setItem(
+                    'project-katchup-youtube-player-enabled',
+                    'false',
+                );
+            } catch {
+                // Youtube player toggle will still work if browser storage is unavailable.
+            }
         }
     };
 
@@ -718,43 +789,53 @@ export default function SmartFocusUI() {
                     taskActionNotice={taskActionNotice}
                     taskActionNoticeFading={isTaskActionNoticeFading}
                     isYoutubePlayerEnabled={isYoutubePlayerEnabled}
+                    isSpotifyPlayerEnabled={isSpotifyPlayerEnabled}
                     onLogout={handleLogout}
                     calendars={calendars}
                     onOpenCalendarManager={() => setCalendarManagerOpen(true)}
                 />
 
-                <SettingsPanel 
-                    background={background}
-                    onBackgroundChange={handleBackgroundChange}
-                    isYoutubePlayerEnabled={isYoutubePlayerEnabled}
-                    onYoutubePlayerToggle={handleYoutubePlayerToggle}
-                    isTaskManagerOpen={isTaskManagerOpen}
-                    taskForm={taskForm}
-                    isCreatingTask={isCreatingTask}
-                    taskError={taskError}
-                    taskNotice={taskNotice}
-                    taskNoticeFading={isTaskNoticeFading}
-                    onTaskManagerToggle={handleTaskManagerToggle}
-                    onTaskManagerClose={handleTaskManagerClose}
-                    onTaskFormChange={handleTaskFormChange}
-                    onCreateTask={handleCreateTask}
-                    isCalendarManagerOpen={isCalendarManagerOpen}
-                    onCalendarManagerToggle={handleCalendarManagerToggle}
-                    onCalendarManagerClose={handleCalendarManagerClose}
-                    calendars={calendars}
-                    isLoadingCalendars={isLoadingCalendars}
-                    calendarForm={calendarForm}
-                    onCalendarFormChange={handleCalendarFormChange}
-                    onAddCalendar={handleAddCalendar}
-                    isAddingCalendar={isAddingCalendar}
-                    onDeleteCalendar={handleDeleteCalendar}
-                    deletingCalendarId={deletingCalendarId}
-                    onSyncCalendar={handleSyncCalendar}
-                    syncingCalendarId={syncingCalendarId}
-                    calendarError={calendarError}
-                    calendarNotice={calendarNotice}
-                    calendarNoticeFading={isCalendarNoticeFading}
-                />
+                <div className="smart-focus-logo-and-settings">
+                    <img
+                        className="project-katchup-logo"
+                        src={`${import.meta.env.BASE_URL}images/KalamFontFront_ProjectKatchUp.png`}
+                        alt="Project Katch-Up"
+                    />
+                    <SettingsPanel 
+                        background={background}
+                        onBackgroundChange={handleBackgroundChange}
+                        isYoutubePlayerEnabled={isYoutubePlayerEnabled}
+                        onYoutubePlayerToggle={handleExclusiveYoutubePlayerToggle}
+                        isSpotifyPlayerEnabled={isSpotifyPlayerEnabled}
+                        onSpotifyPlayerToggle={handleExclusiveSpotifyPlayerToggle}
+                        isTaskManagerOpen={isTaskManagerOpen}
+                        taskForm={taskForm}
+                        isCreatingTask={isCreatingTask}
+                        taskError={taskError}
+                        taskNotice={taskNotice}
+                        taskNoticeFading={isTaskNoticeFading}
+                        onTaskManagerToggle={handleTaskManagerToggle}
+                        onTaskManagerClose={handleTaskManagerClose}
+                        onTaskFormChange={handleTaskFormChange}
+                        onCreateTask={handleCreateTask}
+                        isCalendarManagerOpen={isCalendarManagerOpen}
+                        onCalendarManagerToggle={handleCalendarManagerToggle}
+                        onCalendarManagerClose={handleCalendarManagerClose}
+                        calendars={calendars}
+                        isLoadingCalendars={isLoadingCalendars}
+                        calendarForm={calendarForm}
+                        onCalendarFormChange={handleCalendarFormChange}
+                        onAddCalendar={handleAddCalendar}
+                        isAddingCalendar={isAddingCalendar}
+                        onDeleteCalendar={handleDeleteCalendar}
+                        deletingCalendarId={deletingCalendarId}
+                        onSyncCalendar={handleSyncCalendar}
+                        syncingCalendarId={syncingCalendarId}
+                        calendarError={calendarError}
+                        calendarNotice={calendarNotice}
+                        calendarNoticeFading={isCalendarNoticeFading}
+                    />
+                </div>
             
                 <div className="smart-focus-session-button">
                     <StartSessionButton
